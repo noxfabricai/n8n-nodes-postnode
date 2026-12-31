@@ -1,0 +1,34 @@
+# Publishes a version to npm when its tag is pushed, see RELEASING.md. npm trusts
+# this workflow by its file name, so there is no token, and it adds a provenance
+# statement. Both need the runners of GitHub.
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Check that the tag is the version in package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      # Runs lint and build again, then `npm publish` with provenance.
+      - run: npm run release

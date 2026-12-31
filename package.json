@@ -1,0 +1,58 @@
+{
+	"name": "n8n-nodes-postnode",
+	"version": "0.1.0",
+	"description": "n8n community node to send transactional email with Postnode",
+	"license": "MIT",
+	"homepage": "https://github.com/noxfabricai/n8n-nodes-postnode#readme",
+	"bugs": "https://github.com/noxfabricai/n8n-nodes-postnode/issues",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"postnode",
+		"email",
+		"transactional email"
+	],
+	"author": {
+		"name": "NoxFabric",
+		"email": "hello@noxfabric.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/noxfabricai/n8n-nodes-postnode.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"lint": "n8n-node lint",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p test",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/*.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/PostnodeApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Postnode/Postnode.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.5",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.3",
+		"vitest": "5.1.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

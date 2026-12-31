@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-postnode.postnode",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication"],
+	"alias": ["email", "mail", "transactional", "receipt", "notification"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/noxfabricai/n8n-nodes-postnode#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/noxfabricai/n8n-nodes-postnode#readme"
+			}
+		]
+	}
+}
