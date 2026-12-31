@@ -16,6 +16,8 @@ This n8n community node sends transactional email with [Postnode](https://postno
 
 In n8n, open **Settings > Community nodes**, choose **Install** and enter `n8n-nodes-postnode`. The [n8n guide](https://docs.n8n.io/integrations/community-nodes/installation/) has the details and other ways to install it.
 
+**n8n 3 and newer** does not install community nodes from npm unless they are verified by n8n, and this node is not verified yet. On an n8n that you host yourself, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` in its environment and restart it. This allows every community node from npm, so read about the [risks](https://docs.n8n.io/integrations/community-nodes/risks) first.
+
 ## Credentials
 
 1. [Verify a domain](https://postnode.sh/docs/domains) in Postnode. You can only send from verified domains.
@@ -103,7 +105,7 @@ If a connection breaks, nobody knows whether the email was accepted. Postnode th
 
 ## Compatibility
 
-Tested with n8n 2.50. The node has no dependencies.
+Tested with n8n 2.50 and 3.7.9. The node has no dependencies.
 
 ## Development
 
