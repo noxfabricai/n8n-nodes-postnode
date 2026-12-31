@@ -1,0 +1,97 @@
+{
+	"name": "Send an order confirmation with Postnode (test data)",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Send an order confirmation\n\n**The order in this workflow is test data.** No real customer gets an email.\n\n1. Choose your **Postnode API** credential in the node *Send Order Confirmation*.\n2. In the same node, change **From** to an address at your verified domain.\n3. In *Test Order (Example Data)*, change `customerEmail` to **your own address**.\n4. Run the workflow. The result has the `id` of the email.\n\n**Running it again sends nothing new** for 24 hours, because the idempotency key contains the order number. Change `orderNumber` to send another test.\n\n**To go live,** replace the first two nodes with the trigger of your shop, and give the fields the same names.",
+				"height": 440,
+				"width": 420
+			},
+			"id": "5f0c2f5e-3f0b-4a8e-9f61-0d1f6a2f7a01",
+			"name": "Read Me First",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-480, -160]
+		},
+		{
+			"parameters": {},
+			"id": "5f0c2f5e-3f0b-4a8e-9f61-0d1f6a2f7a02",
+			"name": "Run the Test",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"mode": "raw",
+				"jsonOutput": "{\n  \"testData\": true,\n  \"orderNumber\": \"TEST-1042\",\n  \"customerName\": \"Ada (test customer)\",\n  \"customerEmail\": \"you@example.com\",\n  \"total\": \"42.00 EUR\"\n}",
+				"options": {}
+			},
+			"id": "5f0c2f5e-3f0b-4a8e-9f61-0d1f6a2f7a03",
+			"name": "Test Order (Example Data)",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "email",
+				"operation": "send",
+				"from": "Acme <orders@example.com>",
+				"to": "={{ $json.customerEmail }}",
+				"subject": "=Your order {{ $json.orderNumber }}",
+				"content": "both",
+				"html": "=<p>Hello {{ String($json.customerName).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`) }},</p>\n<p>Thank you for your order <strong>{{ String($json.orderNumber).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`) }}</strong>. The total is {{ String($json.total).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`) }}.</p>\n<p>We will email you when it ships.</p>",
+				"text": "=Hello {{ $json.customerName }},\n\nThank you for your order {{ $json.orderNumber }}. The total is {{ $json.total }}.\n\nWe will email you when it ships.",
+				"options": {
+					"idempotencyKey": "=order-confirmation-{{ $json.orderNumber }}",
+					"tags": {
+						"values": [
+							{
+								"name": "type",
+								"value": "order-confirmation"
+							}
+						]
+					}
+				}
+			},
+			"id": "5f0c2f5e-3f0b-4a8e-9f61-0d1f6a2f7a04",
+			"name": "Send Order Confirmation",
+			"type": "n8n-nodes-postnode.postnode",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"retryOnFail": true,
+			"maxTries": 3,
+			"waitBetweenTries": 2000
+		}
+	],
+	"connections": {
+		"Run the Test": {
+			"main": [
+				[
+					{
+						"node": "Test Order (Example Data)",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Test Order (Example Data)": {
+			"main": [
+				[
+					{
+						"node": "Send Order Confirmation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"active": false,
+	"pinData": {}
+}
